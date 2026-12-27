@@ -2,14 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { Marigold } from '../art/Plants.jsx'
 import { EMAIL, FORM_ENDPOINT } from '../data/contact.js'
 
+const GIVE_UP_MS = 75000 // FormSubmit can take most of a minute when it's busy
+const SLOW_MS = 6000
+
+class Refused extends Error {}
+
+/** Resolves when delivered, throws Refused when definitely not, and anything else when unknown. */
 async function send({ name, email, message, _honey }) {
+  if (navigator.onLine === false) throw new Refused('Offline')
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 20000)
+  const timer = setTimeout(() => controller.abort(), GIVE_UP_MS)
   try {
+    // Form encoding, not JSON: it spares the browser an extra permission request first.
     const response = await fetch(FORM_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams({
         name,
         email,
         message: message || 'No message added',
@@ -21,14 +29,15 @@ async function send({ name, email, message, _honey }) {
     })
     const result = await response.json()
     // FormSubmit answers 200 even when it refuses, with success as the string "false".
-    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || `Status ${response.status}`)
+    if (String(result.success) !== 'true') throw new Refused(result.message || `Status ${response.status}`)
   } finally {
     clearTimeout(timer)
   }
 }
 
 export default function ContactForm() {
-  const [status, setStatus] = useState('idle') // idle, sending, sent, failed
+  const [status, setStatus] = useState('idle') // idle, sending, slow, sent, failed, unsure
+  const busy = status === 'sending' || status === 'slow'
   const thanks = useRef(null)
 
   useEffect(() => {
@@ -37,17 +46,20 @@ export default function ContactForm() {
 
   async function onSubmit(e) {
     e.preventDefault()
-    if (status === 'sending') return
+    if (busy) return
     const values = Object.fromEntries(
       [...new FormData(e.currentTarget)].map(([key, value]) => [key, value.trim()]),
     )
     setStatus('sending')
+    const slow = setTimeout(() => setStatus('slow'), SLOW_MS)
     try {
       await send(values)
       setStatus('sent')
     } catch (error) {
       console.warn('Contact form:', error.message)
-      setStatus('failed')
+      setStatus(error instanceof Refused ? 'failed' : 'unsure')
+    } finally {
+      clearTimeout(slow)
     }
   }
 
@@ -79,11 +91,15 @@ export default function ContactForm() {
       </label>
       {/* Hidden from people; bots that fill it in are ignored. */}
       <input className="honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button type="submit" className="btn solid" aria-disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Send message'}
+      <button type="submit" className="btn solid" aria-disabled={busy}>
+        {busy ? 'Sending…' : 'Send message'}
       </button>
+      <p className="note-status note-wait" role="status">
+        {status === 'slow' && 'The mail service is slow right now. Please keep this page open, this can take up to a minute.'}
+      </p>
       <p className="note-status" role="alert">
         {status === 'failed' && <>That didn't send. Please try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+        {status === 'unsure' && <>I couldn't confirm that this was delivered. It may have reached me, but to be safe you can also email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
       </p>
       <p className="note-small">Delivered to my inbox through FormSubmit.</p>
     </form>

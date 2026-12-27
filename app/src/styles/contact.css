@@ -59,3 +59,4 @@ footer { position: absolute; z-index: 1; text-align: center; inset: auto 0 calc(
 .note-sent svg { width: 110px; overflow: visible; }
 .note-sent .btn { width: auto; }
 @media (max-width: 860px) { .contact-body { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+.note-wait { background: #e4f0d4; color: #1c4527; }
