@@ -2,9 +2,10 @@ import { useRef, useState } from 'react'
 import { Banana, Grass, Palm } from '../art/Plants.jsx'
 import Hills from '../art/Hills.jsx'
 import Particles from '../art/Particles.jsx'
+import { EMAIL } from '../data/contact.js'
+import ContactForm from './ContactForm.jsx'
 import Reveal from './Reveal.jsx'
 
-const EMAIL = 'svsrwork2005@gmail.com'
 const IDLE_LABEL = 'Copy email'
 
 export default function Contact() {
@@ -44,15 +45,18 @@ export default function Contact() {
         <Grass className="wind dusk-grass" tone={1} seed={34} blades={210} />
       </div>
       <Particles night count={34} />
-      <Reveal className="wrap contact-body">
-        <h2>Let's talk</h2>
-        <p>I'm looking for a role in agricultural research and development where I can work hands-on, keep accurate records and keep learning. I'm happy to share my CV on request.</p>
-        <p className="mail" id="mail" ref={mailRef}>{EMAIL}</p>
-        <div className="cta">
-          <a className="btn solid" href={`mailto:${EMAIL}`}>Email me</a>
-          <button className="btn line-btn" id="copy" type="button" onClick={copyEmail} aria-live="polite">{label}</button>
-        </div>
-      </Reveal>
+      <div className="wrap contact-body">
+        <Reveal className="contact-copy">
+          <h2>Let's talk</h2>
+          <p>I'm looking for a role in agricultural research and development where I can work hands-on, keep accurate records and keep learning. I'm happy to share my CV on request.</p>
+          <p className="mail" id="mail" ref={mailRef}>{EMAIL}</p>
+          <div className="cta">
+            <a className="btn line-btn" href={`mailto:${EMAIL}`}>Email me</a>
+            <button className="btn line-btn" id="copy" type="button" onClick={copyEmail} aria-live="polite">{label}</button>
+          </div>
+        </Reveal>
+        <Reveal delay={150}><ContactForm /></Reveal>
+      </div>
       <footer>Sakshi Rawat · Kalyan, Maharashtra</footer>
     </section>
   )
