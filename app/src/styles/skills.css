@@ -1,0 +1,32 @@
+/* Seed packets on stakes, marking rows in the soil. */
+.skills-section { position: relative; padding-top: clamp(40px, 6vw, 70px); }
+.packets { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); align-items: end; }
+.packet-slot { display: flex; flex-direction: column; align-items: center; transform: translateY(110px) rotate(5deg); opacity: 0; transform-origin: 50% 100%; }
+.in .packet-slot { transform: rotate(var(--tilt, 0deg)); opacity: 1; transition: transform 1.1s var(--spring) calc(var(--i) * 140ms), opacity 0.5s calc(var(--i) * 140ms); }
+.packet-slot:nth-child(1) { --tilt: -1.6deg; } .packet-slot:nth-child(2) { --tilt: 0.8deg; } .packet-slot:nth-child(3) { --tilt: -0.6deg; }
+.packet {
+  --crimp: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 16px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 16px 51% repeat-x;
+  position: relative; width: 100%; padding: 34px 26px 30px; background: var(--bg); color: var(--fg);
+  -webkit-mask: var(--crimp); mask: var(--crimp);
+  transition: transform 0.6s var(--spring);
+}
+@media (hover: hover) { .packet:hover { transform: translateY(-12px); } }
+.packet-green { --bg: #1f7a3d; --fg: #fff; --panel: #d9efb4; }
+.packet-gold { --bg: #f3bf3f; --fg: #35220a; --panel: #fdf1c9; }
+.packet-clay { --bg: #a8472a; --fg: #fff; --panel: #fbe3c4; }
+.packet-art { margin-bottom: 22px; border-radius: 50% 50% 10px 10px / 70% 70% 10px 10px; overflow: hidden; background: var(--panel); --t2: #2c7a3f; --t3: #3f8f42; --t4: #7dbb48; }
+.packet-art svg { width: 100%; }
+.packet-gold .grain { fill: #d9930f; }
+.mound { fill: #6d4327; }
+.packet h3 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); font-weight: 750; }
+.packet ul { margin-top: 16px; }
+.packet li { padding: 9px 0; line-height: 1.35; font-weight: 500; border-top: 1.5px dashed color-mix(in srgb, currentColor 35%, transparent); }
+.stake { width: 16px; height: 86px; background: linear-gradient(90deg, #b98a55, #d9ad75 50%, #a97a47); }
+.soil { position: relative; margin-top: -34px; height: 130px; background: linear-gradient(#5b3620, var(--ground)); }
+.soil-grass { bottom: auto; top: -52px; height: 54px; z-index: 2; }
+.skills-section .soil { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .packet-slot { opacity: 1; transform: rotate(var(--tilt, 0deg)); } }
+@media (max-width: 860px) {
+  .packets { grid-template-columns: minmax(0, 440px); justify-content: center; gap: 0; }
+  .packet-slot:not(:last-child) .stake { height: 26px; }
+}

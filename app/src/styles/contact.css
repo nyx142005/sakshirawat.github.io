@@ -1,0 +1,36 @@
+.goal-section { background: var(--ground); color: #eaf6e4; padding: clamp(50px, 7vw, 90px) 0 clamp(80px, 11vw, 150px); transition: background-color 0.6s; }
+.goal-text { max-width: 31em; margin-top: 30px; font: 560 clamp(1.4rem, 3vw, 2.25rem)/1.36 var(--display); letter-spacing: -0.015em; }
+.goal-text span { opacity: 0.32; transition: opacity 0.5s; }
+.goal-text .lit { opacity: 1; }
+
+.contact-section {
+  --ground: #04130e; --t1: #06231a; --t2: #0a3022; --t3: #0f3f2c; --trunk: #0a261c; --rib: #2d6a4a;
+  --leaf: #a9db5a; --leaf-ink: #0b2418; --ink: #eaf6e4; --paper: #0b2e22;
+  position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: 100svh;
+  padding: clamp(80px, 12vw, 150px) 0 250px; color: #eaf6e4; text-align: center;
+  background: linear-gradient(#0f3d2a, #1f6243 42%, #7f9d4c 72%, #f0b54a 96%);
+}
+[data-theme='dark'] .goal-section { background: #051611; }
+[data-theme='dark'] .contact-section { background: linear-gradient(#051611, #0b3425 45%, #2d5b36 75%, #93853a 100%); }
+[data-theme='light'] .goal-section { background: #0f3d2a; }
+.dusk { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dusk-orb { position: absolute; left: 21%; bottom: 250px; width: 200px; height: 200px; margin-left: -100px; border-radius: 50%; background: #ffd777; box-shadow: 0 0 120px 60px #ffc95366; }
+.dusk .hills { overflow: visible; bottom: -150px; }
+.dusk .hills-far { height: 330px; fill: #1c5a3c; } .dusk .hills-mid { height: 270px; fill: #0f3f2c; }
+.dusk-palm-a { width: 250px; left: 4%; bottom: 60px; } .dusk-palm-b { width: 300px; right: 2%; bottom: 40px; animation-duration: 9.6s; } .dusk-palm-c { width: 170px; right: 24%; bottom: 80px; animation-duration: 7s; }
+.dusk-banana { width: 420px; left: -130px; bottom: -40px; }
+.dusk-grass { height: 110px; fill: var(--ground); }
+.contact-body { position: relative; }
+.contact-body h2 { font-size: clamp(3.4rem, 11vw, 8rem); font-weight: 800; letter-spacing: -0.05em; }
+.contact-body > p:not(.mail) { max-width: 36em; margin: 20px auto 30px; font-size: 1.15rem; }
+.mail { margin-bottom: 26px; font: 700 clamp(1.25rem, 4.4vw, 2.7rem)/1.2 var(--display); letter-spacing: -0.02em; user-select: all; overflow-wrap: anywhere; color: var(--shoot); }
+.contact-body .cta { justify-content: center; }
+#copy { min-width: 150px; }
+footer { position: absolute; z-index: 1; inset: auto 0 calc(env(safe-area-inset-bottom) + 14px); font-size: 0.95rem; color: #c9e2cf; }
+@media (max-width: 860px) {
+  .contact-section { padding-bottom: 260px; }
+  .dusk-orb { left: 50%; width: 140px; height: 140px; margin-left: -70px; bottom: 116px; }
+  .dusk .hills { bottom: -50px; }
+  .dusk-palm-a { width: 150px; left: -36px; bottom: 20px; } .dusk-palm-b { width: 150px; right: -40px; bottom: 0; } .dusk-palm-c { display: none; }
+  .dusk-banana { width: 270px; left: -120px; bottom: -20px; }
+}

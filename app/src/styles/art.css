@@ -1,0 +1,37 @@
+.tone-1 { fill: var(--t1); }
+.tone-2 { fill: var(--t2); }
+.tone-3 { fill: var(--t3); }
+.tone-4 { fill: var(--t4); }
+.rib { fill: none; stroke: var(--rib); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.lit { fill: #fff; fill-opacity: 0.11; }
+.tone-1 > path.lit, .tone-2 > path.lit, .tone-3 > path.lit { fill: inherit; fill-opacity: 1; filter: brightness(1.16); }
+.veins { fill: none; stroke: var(--rib); stroke-width: 1; opacity: 0.22; }
+.trunk { fill: var(--trunk); }
+.trunk-rings { fill: none; stroke: #0003; stroke-width: 2; }
+.stalk { fill: none; stroke: var(--t3); stroke-width: 3; stroke-linecap: round; }
+.petal-1 { fill: #f79a12; }
+.petal-2 { fill: #ffc02e; }
+.grain { fill: #f0c04a; }
+.shroom-cap { fill: #f3ead8; }
+.shroom-gill { fill: #cdbb9b; }
+.shroom-stem { fill: #e2d5bb; }
+
+.plant { position: absolute; overflow: visible; pointer-events: none; }
+.layer { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+
+.hills, .grass { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; pointer-events: none; }
+.hills { height: 100%; }
+.grass { height: 120px; overflow: visible; }
+
+.sway { transform-origin: 50% 100%; animation: sway 8s ease-in-out infinite alternate; }
+.wind { transform-origin: 50% 100%; animation: wind 6s ease-in-out infinite alternate; }
+/* Set on sections that are off screen (see App.jsx). */
+.resting .sway, .resting .wind, .resting .mist, .resting .status i, .resting .birds { animation-play-state: paused !important; }
+@keyframes sway { from { transform: var(--flip, scale(1)) rotate(-1.4deg); } to { transform: var(--flip, scale(1)) rotate(1.8deg); } }
+@keyframes wind { from { transform: skewX(-3deg); } to { transform: skewX(4.5deg); } }
+
+.particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.unfurl { transform: scale(0); animation: unfurl 0.9s var(--spring) var(--at, 0ms) forwards; }
+@keyframes unfurl { to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .unfurl { transform: none; } }

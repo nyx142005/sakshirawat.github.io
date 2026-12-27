@@ -1,0 +1,109 @@
+/* Morning on the farm (light) and the same farm at night (dark). */
+:root {
+  color-scheme: light;
+  --paper: #eef6e8;
+  --ink: #10291b;
+  --muted: #47604f;
+  --leaf: #1f7a3d;
+  --leaf-ink: #ffffff;
+  --shoot: #a9db5a;
+  --marigold: #f4a417;
+  --ground: #0f3d2a;
+  --line: #10291b22;
+
+  /* plant greens, back to front */
+  --t1: #1c5a35;
+  --t2: #2c7a3f;
+  --t3: #4c9a45;
+  --t4: #86c250;
+  --rib: #cfe89a;
+  --trunk: #8b8465;
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #08201a;
+  --ink: #e9f5e4;
+  --muted: #a3bfae;
+  --leaf: #a9db5a;
+  --leaf-ink: #0b2418;
+  --ground: #051611;
+  --line: #e9f5e422;
+  --t1: #0d3a2b;
+  --t2: #15513a;
+  --t3: #23704a;
+  --t4: #4a9a55;
+  --rib: #7fbf6a;
+  --trunk: #35463a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+html.lenis { height: auto; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-x: clip;
+  transition: background-color 0.6s, color 0.6s;
+}
+main { overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; letter-spacing: -0.025em; }
+h2 { font-size: clamp(2.4rem, 6.4vw, 4.4rem); font-weight: 750; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--marigold); color: #10291b; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.section-head { margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head p { margin-top: 14px; max-width: 34em; font-size: 1.15rem; color: var(--muted); }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 26px;
+  border: 2px solid transparent; border-radius: 99px;
+  font-weight: 650; text-decoration: none; cursor: pointer;
+  transition: transform 0.35s var(--spring), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn:active { transform: scale(0.96); }
+.btn.solid { background: var(--leaf); color: var(--leaf-ink); }
+.btn.line-btn { background: transparent; border-color: currentColor; }
+.icon-btn {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+  transition: background-color 0.25s, transform 0.35s var(--spring);
+}
+.icon-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn:active { transform: scale(0.9); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-3px); }
+  .btn.line-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .icon-btn:hover { background: var(--line); }
+}
+
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.9s var(--ease) var(--delay, 0ms), transform 0.9s var(--ease) var(--delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

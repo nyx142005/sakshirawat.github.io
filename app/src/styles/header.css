@@ -1,0 +1,60 @@
+.top { position: fixed; z-index: 20; inset: 0 0 auto; padding: calc(env(safe-area-inset-top) + 12px) 14px 0; }
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1200px; margin-inline: auto; padding: 6px 8px 6px 18px;
+  border-radius: 99px;
+  transition: background-color 0.4s, box-shadow 0.4s, max-width 0.7s var(--ease);
+}
+.scrolled .bar {
+  max-width: 980px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 6px 30px #04150d26;
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 1.1rem/1 var(--display); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.logo { width: 28px; height: 28px; color: var(--leaf); }
+.logo path { transform-origin: 16px 16px; transition: transform 0.6s var(--spring); }
+.logo-a { fill: var(--t3); }
+.logo-b { fill: var(--t4); }
+.bar nav { display: flex; gap: 2px; }
+.bar nav a { padding: 10px 14px; border-radius: 99px; font-size: 0.98rem; font-weight: 550; text-decoration: none; transition: background-color 0.3s, color 0.3s; }
+.bar nav a[aria-current] { background: var(--leaf); color: var(--leaf-ink); }
+.bar-actions { display: flex; }
+.menu-btn { display: none; }
+@media (hover: hover) {
+  .bar nav a:not([aria-current]):hover { background: var(--line); }
+  .brand:hover .logo-a { transform: rotate(-14deg); }
+  .brand:hover .logo-b { transform: rotate(14deg); }
+}
+
+.theme-btn svg { overflow: hidden; border-radius: 50%; }
+.sun-icon, .moon-icon { transform-origin: 12px 12px; transition: transform 0.7s var(--ease), opacity 0.4s; }
+.moon-icon, .is-night .sun-icon { opacity: 0; transform: translateY(18px) rotate(60deg); }
+.is-night .moon-icon { opacity: 1; transform: none; }
+
+.menu {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; color: #eaf6e4; background: var(--ground);
+  opacity: 0; clip-path: circle(0 at calc(100% - 42px) 42px);
+  transition: clip-path 0.6s var(--ease), opacity 0.3s, display 0.6s allow-discrete, overlay 0.6s allow-discrete;
+}
+.menu[open] { opacity: 1; clip-path: circle(150% at calc(100% - 42px) 42px); }
+@starting-style { .menu[open] { opacity: 0; clip-path: circle(0 at calc(100% - 42px) 42px); } }
+.menu-body { min-height: 100%; padding: calc(env(safe-area-inset-top) + 18px) 22px 32px; display: flex; flex-direction: column; }
+.menu-close { align-self: flex-end; }
+.menu nav { margin-block: auto; display: grid; }
+.menu nav a {
+  padding: 9px 0; font: 700 clamp(2.2rem, 11vw, 3.4rem)/1.1 var(--display); letter-spacing: -0.03em; text-decoration: none;
+  animation: menu-in 0.6s var(--ease) calc(120ms + var(--i) * 55ms) backwards;
+}
+.menu nav a[aria-current] { color: var(--shoot); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(36px); } }
+
+@media (max-width: 860px) {
+  .bar nav { display: none; }
+  .menu-btn { display: grid; }
+}
+@media (max-width: 860px) {
+  /* Blurring what's behind the bar is costly on phones, so it's simply near-solid there. */
+  .scrolled .bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: 0 3px 14px #04150d2e; }
+}
