@@ -12,3 +12,5 @@ React site built with Vite.
     npm run build    # regenerate the published files
 
 GitHub Pages serves the root of `main`, so to publish: run `npm run build`, commit everything and push.
+
+Vercel runs its own build into `dist/` using `vercel.json`, so it only needs the push.
